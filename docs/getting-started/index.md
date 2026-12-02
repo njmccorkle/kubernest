@@ -39,6 +39,12 @@ Use a Conventional Commit PR title, such as `docs: document cluster recovery`.
 
 ## Rehearsal VMs
 
+This existing VirtualBox/WSL rehearsal is optional and remains unchanged by the
+[planned Proxmox architecture](../architecture/index.md). Proxmox provisioning
+and GitHub-hosted deployment workflows are not implemented. Follow the
+[active roadmap](../reference/implementation-roadmap.md) for separately approved
+work rather than treating rehearsal commands as production deployment steps.
+
 The rehearsal environment uses three Ubuntu 24.04 LTS virtual machines
 managed by Vagrant and VirtualBox, using the `cloud-image/ubuntu-24.04`
 box pinned to version `20260926.0.0`. Install current versions of
@@ -118,4 +124,6 @@ If a recreated VM has a new SSH host key, remove its old entry with
 `ssh-keygen -R 192.168.56.11` (use that node's address) before reconnecting.
 
 Host preparation and cluster setup are not yet implemented. Ansible, kubectl,
-and Helm are intended to run from WSL.
+and Helm use WSL in this rehearsal workflow. The approved Proxmox architecture
+plans hosted Linux execution for trusted deployment jobs, with laptop bootstrap
+and recovery.

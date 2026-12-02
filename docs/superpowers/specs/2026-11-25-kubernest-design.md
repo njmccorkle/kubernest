@@ -1,5 +1,12 @@
 # Kubernest: homelab k3s cluster design
 
+> Historical design. The
+> [approved Proxmox architecture](2026-12-01-proxmox-architecture-design.md)
+> replaces the VM-provisioning and execution scope below. See the
+> [current architecture](../../architecture/index.md) and
+> [active roadmap](../../reference/implementation-roadmap.md) before planning
+> new work. The original content follows unchanged.
+
 ## Intent
 Replace a single-host, monolithic docker-compose homelab with a 3-node k3s cluster that survives a node failure, spreads workloads, and is a place to learn Kubernetes. Everything (host setup, cluster config, apps) lives in this repo and is repeatable. The cluster is rehearsed on VirtualBox VMs (created by Vagrant) on a laptop, then rebuilt unchanged on the real hardware.
 

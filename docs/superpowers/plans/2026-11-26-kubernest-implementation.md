@@ -1,5 +1,12 @@
 # Kubernest End-to-End Implementation Plan
 
+> Historical rollout plan. Use the
+> [active Proxmox roadmap](../../reference/implementation-roadmap.md) and
+> [approved design](../specs/2026-12-01-proxmox-architecture-design.md) for new
+> work. The original tasks, checkboxes, and validation records below are
+> preserved as history; they do not authorize continuing this sequence or
+> establish current VM health.
+
 > **For agentic workers:** Use `superpowers:executing-plans` to implement this plan task by task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Build the designed three-node k3s homelab on the VirtualBox rehearsal VMs, then reproduce it on the Proxmox-backed production hosts with repeatable host provisioning, GitOps-managed cluster resources, recoverable state, and documented operations.

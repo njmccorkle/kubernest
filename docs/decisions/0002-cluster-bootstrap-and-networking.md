@@ -2,7 +2,16 @@
 
 ## Status
 
-Accepted.
+Partially superseded by
+[ADR 0004: Proxmox IaC and deployment boundaries](0004-proxmox-iac-and-deployment-boundaries.md).
+
+The production VM lifecycle assignment to Ansible below is historical; Pulumi
+with Python owns new Proxmox VM lifecycle in the approved architecture.
+The old k3s version and production-network assumptions require separately
+approved discovery before Proxmox deployment. This notice does not change
+existing rehearsal configuration or select a new Traefik owner.
+
+The original decision follows for historical context.
 
 ## Context
 

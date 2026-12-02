@@ -27,19 +27,37 @@ feat!: change cluster configuration format
 
 ## Infrastructure source of truth
 
-Manage hosts through Ansible and in-cluster resources through ArgoCD.
+Manage new Proxmox VM lifecycle and GitHub repository settings through
+Pulumi with Python. Manage guest configuration through Ansible.
+Ansible bootstraps k3s and the initial ArgoCD installation; ArgoCD owns
+subsequent in-cluster configuration after the bootstrap handoff.
 Represent permanent infrastructure changes in the repository rather than
 leaving manual changes outside those paths.
 
 Keep rehearsal and production on shared definitions. Express environment
-differences through inventories and values overlays instead of duplicating
-implementations.
+differences through Pulumi configuration, inventories, and values overlays
+instead of duplicating implementations.
+
+The approved architecture covers new lab VMs only. Existing VMs, Proxmox host
+configuration, and TrueNAS remain outside management scope. Initially run
+GitHub administration from the laptop with separate credentials; lab jobs must
+not receive credentials that can weaken their own repository protections.
+See [the architecture decision](docs/decisions/0004-proxmox-iac-and-deployment-boundaries.md)
+and [active roadmap](docs/reference/implementation-roadmap.md).
 
 ## Applying infrastructure changes
 
 Require explicit approval before applying infrastructure changes to a live
-environment. Confirm the target inventory or Kubernetes context before applying.
+environment. Confirm the target GitHub repository, Proxmox target, Ansible
+inventory, or Kubernetes context, as applicable, before applying.
 Approval to edit configuration does not imply approval to deploy it.
+Merging a PR alone does not imply approval to apply infrastructure changes.
+
+Planned privileged GitHub Actions jobs require protected-environment approval
+before network access or credentials become available. Public contribution checks
+must have no lab access or infrastructure/backend credentials. Initially keep
+ArgoCD live changes manual-sync, with explicit approval of the named Application
+and target context.
 
 ## Roadmap task boundaries
 
