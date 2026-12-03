@@ -25,6 +25,9 @@ GitHub settings as code.
 
 - Use Pulumi with Python for new Proxmox VM lifecycle and cloud-init, with
   Pulumi Cloud (free tier) holding state. Run Pulumi from the owner's laptop.
+- Provision VMs by cloning a cloud-init-enabled image. cloud-init sets only
+  initial access and network identity; see
+  [cloud-init](../architecture/index.md#cloud-init).
 - Use Ansible, run from the laptop, for guest configuration, k3s installation,
   and the initial ArgoCD bootstrap.
 - Use ArgoCD for in-cluster configuration after the bootstrap handoff, with

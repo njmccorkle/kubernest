@@ -38,6 +38,17 @@ flowchart LR
 See [ADR 0004](../decisions/0004-proxmox-iac-and-deployment-boundaries.md) and
 the [roadmap](../reference/implementation-roadmap.md).
 
+## cloud-init
+
+New VMs clone a generic Alpine cloud image. [cloud-init](https://cloudinit.readthedocs.io/)
+runs once on first boot and reads settings from a small virtual drive that
+Proxmox attaches. Pulumi supplies the per-VM values: hostname, user, SSH public
+key, and static IP, gateway, and DNS. The VM then comes up reachable so Ansible
+can connect immediately, without console login or an ISO install.
+
+cloud-init only provides initial access. Ansible owns all ongoing guest
+configuration.
+
 ## Known inputs
 
 Owner-reported and unverified against the live system:
