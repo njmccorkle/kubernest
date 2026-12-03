@@ -41,7 +41,7 @@ Use a Conventional Commit PR title, such as `docs: document cluster recovery`.
 
 This existing VirtualBox/WSL rehearsal is optional and remains unchanged by the
 [planned Proxmox architecture](../architecture/index.md). Proxmox provisioning
-and GitHub-hosted deployment workflows are not implemented. Follow the
+is not implemented. Follow the
 [active roadmap](../reference/implementation-roadmap.md) for separately approved
 work rather than treating rehearsal commands as production deployment steps.
 

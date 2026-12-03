@@ -1,8 +1,9 @@
 # Kubernest
 
-Repository for a planned Proxmox-backed k3s homelab: Pulumi/Python for new VMs
-and GitHub settings, Ansible for guest configuration, and ArgoCD for cluster
-resources.
+Repository for a planned Proxmox-backed k3s homelab: Pulumi/Python (Pulumi
+Cloud state) for new VMs, Ansible for guest configuration and k3s on Alpine, and
+ArgoCD for cluster resources. Everything runs locally from the owner's laptop
+for now.
 
 The repository contains documentation, contribution workflows, and a
 VirtualBox/Ansible rehearsal foundation. Proxmox provisioning and cluster

@@ -3,135 +3,70 @@
 ## Current repository
 
 The repository contains a MkDocs documentation site, a CI workflow for
-conditional documentation builds and PR-title validation, and a separate release
-workflow for version tagging on `main`. CI provides a `Required checks pass` job
-that verifies applicable checks and can be required in repository rules.
-The workflows do not deploy infrastructure or the documentation site.
+conditional documentation builds and PR-title validation, and a release workflow
+for version tagging on `main`. The workflows do not deploy infrastructure.
 
 The Vagrant/VirtualBox definition and Ansible connectivity/preflight tooling
-for the three-node rehearsal environment are implemented. Historical checks do
-not establish current VM health. Pulumi, Proxmox provisioning, the Tailscale
-gateway, hosted deployment jobs, k3s, and ArgoCD are not implemented.
+for the three-node rehearsal are implemented. Historical checks do not
+establish current VM health. Pulumi, Proxmox provisioning, k3s on Alpine, and
+ArgoCD are planned and not implemented.
 
-## Approved architecture, planned implementation
+## Planned architecture
 
-Use one public GitHub repository, with Pulumi/Python for new Proxmox VMs and
-GitHub settings, Ansible for guest configuration and initial cluster bootstrap,
-and ArgoCD for subsequent in-cluster configuration.
+Everything runs locally from the owner's laptop for now.
 
-| Layer | Planned ownership |
+| Layer | Ownership |
 | --- | --- |
-| GitHub administration | Separate Pulumi/Python project, initially run from the laptop |
-| New VM lifecycle | Pulumi/Python; designated VM IDs, disks, network attachments, and cloud-init |
+| New VM lifecycle | Pulumi/Python with Pulumi Cloud state; VM IDs, disks, networking, cloud-init |
 | Guest configuration | Ansible; cloud-init supplies initial access only |
-| Cluster bootstrap | Ansible installs k3s and initially bootstraps ArgoCD |
-| In-cluster reconciliation | ArgoCD after bootstrap handoff; live changes start with manual sync |
-| State | Private Free Pulumi Cloud state, separate from deployment execution |
-
-The diagram shows planned ownership and trust boundaries, not existing
-connections:
+| Cluster bootstrap | Ansible installs k3s on Alpine and the initial ArgoCD |
+| In-cluster reconciliation | ArgoCD after the bootstrap handoff; manual sync initially |
+| Tailscale | Owner-created VM; not connected to CI |
 
 ```mermaid
-flowchart TB
-    Repo["Public GitHub repository"] --> Checks["Isolated hosted PR checks<br/>No lab access or credentials"]
-    Repo --> Approval["Reviewed main commit<br/>Environment approval"]
-    Approval --> Runner["Privileged hosted job<br/>Ephemeral Tailscale identity"]
-    Runner --> Gateway["Protected subnet-router VM<br/>Outside Kubernetes"]
-    Gateway --> Pulumi["Pulumi/Python<br/>New VM lifecycle"]
-    Pulumi --> VMs["New lab VMs"]
-    Gateway --> Ansible["Ansible<br/>Guest configuration and bootstrap"]
+flowchart LR
+    Laptop["Owner laptop"] --> Pulumi["Pulumi/Python"]
+    Pulumi --> State["Pulumi Cloud state"]
+    Pulumi --> VMs["New Alpine VMs on Proxmox"]
+    Laptop --> Ansible["Ansible"]
     Ansible --> VMs
-    Ansible --> Argo["ArgoCD<br/>Approved manual sync"]
-    Repo --> Argo
+    Ansible --> Argo["ArgoCD bootstrap"]
+    Repo["GitHub repository"] --> Argo
     Argo --> Resources["In-cluster resources"]
-    Laptop["Owner laptop<br/>Explicit approval and recovery"] --> GitHubIaC["Pulumi/Python<br/>GitHub administration"]
-    Laptop --> Gateway
-    GitHubIaC --> Settings["Repository safeguards"]
-    GitHubIaC --> State["Private Pulumi Cloud state"]
-    Pulumi --> State
 ```
 
-See [ADR 0004](../decisions/0004-proxmox-iac-and-deployment-boundaries.md) for
-the accepted decision and
-[the active roadmap](../reference/implementation-roadmap.md) for task status.
+See [ADR 0004](../decisions/0004-proxmox-iac-and-deployment-boundaries.md) and
+the [roadmap](../reference/implementation-roadmap.md).
 
-## Bootstrap and resource scope
+## Known inputs
 
-Bootstrap a new Tailscale subnet-router VM from the laptop, then import only
-that new VM into a separate deletion-protected bootstrap stack. Keep it outside
-Kubernetes and separate from the lab VM lifecycle. Ansible manages its guest
-configuration.
+Owner-reported and unverified against the live system:
 
-Hosted jobs use ephemeral Tailscale identities and restricted grants/firewalls
-to reach only necessary Proxmox API and VM SSH destinations. Verify TLS and SSH
-host identity; do not publish management endpoints or grant general LAN access.
+- Proxmox VE `9.3.1`, node `pve`, API endpoint `pve.mccorkle.co:8006`
+  (10.1.1.101), bridge `vmbr0`.
+- Prod network 10.1.1.0/24, gateway 10.1.1.1, DHCP 10.1.1.101-245, managed by
+  OPNsense. Addresses 10.1.1.2-100 and 246-254 are free for static VMs.
+- Host: 8 logical CPUs, about 15 GB spare RAM and 500 GB spare disk. Storage
+  and template choices are made during Task 3.
+- The Proxmox cluster CA is not trusted by the laptop by default. Trust it
+  explicitly; do not disable TLS verification.
+- Provider: `pulumi-proxmoxve` 8.x (bpg provider), which targets PVE 9.x. Use
+  a dedicated Proxmox user and API token rather than root.
+- k3s and Alpine versions are chosen and verified at implementation time.
+  ADR 0002's values are old.
 
-Existing VMs, TrueNAS, Proxmox host configuration, and VirtualBox rehearsal stay
-untouched. Physical-host redundancy is not required initially. Proxmox VE
-`9.3.1` is owner-reported; provider support, permissions, network/storage inputs,
-templates, and sizing await separately approved discovery.
+## Secrets and state
 
-Rehearsal and production share definitions, with differences in Pulumi
-configuration, inventories, and values overlays. The
-[existing rehearsal setup](../getting-started/index.md#rehearsal-vms) remains
-available without becoming a required production dependency.
-
-## Deployment authority
-
-Public PR checks have a read-only token, no infrastructure or state credentials,
-and no Tailscale/lab access. Credentialed Pulumi previews run only in trusted
-jobs because Python/provider code executes during preview.
-
-Privileged jobs run a reviewed protected-`main` commit and require environment
-approval before the job runs, joins Tailscale, or receives environment secrets.
-Restrict deployment branches and OIDC trust to the intended repository,
-environment, branch, and event context. Permit solo-owner self-approval and
-disable administrator bypass.
-
-Do not execute untrusted PR artifacts or contributor-controlled executable
-caches in privileged jobs. Pin and review executable dependencies. Approval
-cannot make malicious approved code safe; limit credentials and destinations.
-
-Run GitHub administration only from the laptop initially. Lab jobs never
-receive credentials that can weaken repository protections. Provider support
-for selected settings and initial bootstrap safeguards require discovery.
-
-Merging a PR alone does not authorize infrastructure application. Confirm the
-target before each approved live change. ArgoCD starts with manual sync and
-explicit approval of the named Application/context.
-
-## State and recovery
-
-Free Pulumi Cloud stores private state and coordinates updates; GitHub Actions
-runs the CLI. Separate GitHub, gateway, and lab stacks do not alone isolate
-personal backend credentials.
-
-Keep necessary credentials in protected environments or secure local storage.
-Marked Pulumi secrets are encrypted; ordinary state metadata is not
-automatically secret. State, saved plans, sensitive logs, and recovery keys must
-not become public Git files or artifacts. Kubernetes committed secrets use
-Sealed Secrets, with sealing private keys outside Git.
-
-Keep secure exports and account recovery information accessible from the laptop
-independently of the lab. TrueNAS can hold additional private backups later,
-but is not a provisioning dependency. Gateway/state recovery and partial-update
-reconciliation need runbooks before operational use.
-
-Hosted-backend failure blocks infrastructure updates, not running workloads.
-Existing workload migration, TrueNAS migration, and future-host expansion need
-separate approval.
+Pulumi Cloud stores private state; marked Pulumi secrets are encrypted but
+ordinary metadata is not. Keep state exports, tokens, and keys out of Git.
+Kubernetes secrets committed to Git use Sealed Secrets, with private keys
+outside Git. Hosted-backend failure blocks infrastructure updates, not running
+workloads.
 
 ## Historical cluster decisions
 
-[ADR 0002](../decisions/0002-cluster-bootstrap-and-networking.md) records the
-earlier k3s pin, API DNS, MetalLB, and k3s-managed Traefik decisions. The new
-architecture supersedes its production VM lifecycle assignment to Ansible.
-Do not treat its old version or network values as verified Proxmox deployment
-inputs. This documentation task selects no replacement version, API address,
-service pool, or Traefik owner.
-
-The [approved design](../superpowers/specs/2026-12-01-proxmox-architecture-design.md)
-records the complete scope and alternatives. The
-[initial cluster design](../superpowers/specs/2026-11-25-kubernest-design.md) and
-[VirtualBox design](../superpowers/specs/2026-11-26-virtualbox-vm-setup-design.md)
-remain historical references.
+[ADR 0002](../decisions/0002-cluster-bootstrap-and-networking.md) records earlier
+k3s, API DNS, MetalLB, and Traefik decisions. This architecture supersedes its
+VM lifecycle assignment and does not select replacement versions, addresses, or
+a Traefik owner yet. The [original design](../superpowers/specs/2026-12-01-proxmox-architecture-design.md)
+describes the deferred fuller approach.

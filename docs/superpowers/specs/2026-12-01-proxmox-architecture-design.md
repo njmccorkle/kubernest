@@ -2,6 +2,12 @@
 
 ## Status and intent
 
+> **Scope reduced on 2026-12-03.** The owner chose a simpler first step: local
+> Pulumi and Ansible runs, no hosted runners or Tailscale CI access, and GitHub
+> settings as code deferred. [ADR 0004](../../decisions/0004-proxmox-iac-and-deployment-boundaries.md)
+> and the [roadmap](../../reference/implementation-roadmap.md) are authoritative;
+> the runner, OIDC, and GitHub-administration design below is deferred history.
+
 Approved on 2026-12-01. This document records design intent, not evidence of
 deployed infrastructure. See the [current architecture](../../architecture/index.md)
 and [active roadmap](../../reference/implementation-roadmap.md) for implementation
