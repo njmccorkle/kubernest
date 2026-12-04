@@ -7,19 +7,15 @@ implementation is planned.
 
 This decision supersedes ADR 0002's assignment of production VM lifecycle to
 Ansible. ADR 0002's k3s version and network assumptions are unverified and must
-be re-checked before Proxmox deployment. It does not alter the existing
-VirtualBox definitions or preflight floors.
+be re-checked before Proxmox deployment.
 
 ## Context
 
 The owner migrated from ESXi to Proxmox VE and reports version `9.3.1`. The
 repository has a Vagrant/VirtualBox rehearsal definition and Ansible
 connectivity/preflight tooling, but no implemented Proxmox, k3s, or ArgoCD
-deployment.
-
-The first step should be small and working. The owner chose to run everything
-locally and defer GitHub-hosted deployment, private-network CI access, and
-GitHub settings as code.
+deployment. The goal is a small, working first step run locally from the
+laptop.
 
 ## Decision
 
@@ -36,34 +32,21 @@ GitHub settings as code.
   image a single Pulumi/Ansible variable so Ubuntu remains a cheap fallback.
   The existing Ansible preflight requires Ubuntu 24.04 and must be generalised
   when Alpine is implemented.
-- The owner creates a Tailscale VM as part of this work. Hosted runners are not
-  connected to it for now.
+- The owner creates a Tailscale VM as part of this work.
 - Keep rehearsal and production on shared definitions, with differences in
   Pulumi configuration, inventories, and values overlays.
-- Do not manage existing VMs, the Proxmox host, or TrueNAS. Do not remove or
-  redevelop the VirtualBox rehearsal.
+- Existing VMs, the Proxmox host, and TrueNAS are not managed.
 
-Keep the repository safe to be public: no credentials, state, or secrets in Git
-(Kubernetes secrets use Sealed Secrets), and public PR checks have no lab or
-backend access.
+Keep credentials, state, and secrets out of Git. Kubernetes secrets use Sealed
+Secrets.
 
 Merging a PR does not authorize infrastructure changes. Confirm the target and
 get explicit approval before each live apply.
 
-## Deferred
-
-Add these later only through separately approved tasks: GitHub repository
-settings as Pulumi code, GitHub-hosted deployment jobs, Tailscale access for
-runners, protected environments and OIDC, TLS CA pinning, least-privilege API
-role tuning, and recovery runbooks. The
-[original design](../superpowers/specs/2026-12-01-proxmox-architecture-design.md)
-describes that fuller approach.
-
 ## Consequences
 
 - Fewer moving parts, and a working lab sooner.
-- Deployments depend on the laptop and on Pulumi Cloud availability for
-  updates; running workloads are unaffected by backend outages.
+- Updates depend on the laptop and on Pulumi Cloud availability.
 - Alpine trades some Ansible and k3s prerequisite work for a smaller footprint.
 - Pulumi provider compatibility with PVE `9.3.1`, storage, the template, and
   sizing remain to be verified during implementation.

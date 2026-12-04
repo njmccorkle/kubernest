@@ -22,7 +22,5 @@ labelled as planned until implementation exists.
 - [Documentation conventions](reference/documentation.md): page locations, links, and Mermaid diagrams.
 - [Architecture decision](decisions/0004-proxmox-iac-and-deployment-boundaries.md): IaC ownership and scope.
 
-The [original Proxmox design](superpowers/specs/2026-12-01-proxmox-architecture-design.md)
-is superseded in scope by ADR 0004 and records design intent only. The
-[initial cluster design](superpowers/specs/2026-11-25-kubernest-design.md) remains
+The [initial cluster design](superpowers/specs/2026-11-25-kubernest-design.md) remains
 available as history.

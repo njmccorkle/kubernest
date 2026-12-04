@@ -40,8 +40,7 @@ instead of duplicating implementations.
 
 The architecture covers new lab VMs only. Existing VMs, Proxmox host
 configuration, and TrueNAS remain outside management scope. For now, run
-Pulumi and Ansible locally from the owner's laptop. GitHub repository settings
-as code, hosted deployment runners, and private-network CI access are deferred.
+Pulumi and Ansible locally from the owner's laptop.
 See [the architecture decision](docs/decisions/0004-proxmox-iac-and-deployment-boundaries.md)
 and [active roadmap](docs/reference/implementation-roadmap.md).
 
@@ -54,9 +53,7 @@ Approval to edit configuration does not imply approval to deploy it.
 Merging a PR alone does not imply approval to apply infrastructure changes.
 
 Public contribution checks must have no lab access or infrastructure/backend
-credentials. If deployment jobs are added later, they require
-protected-environment approval before network access or credentials become
-available. Initially keep ArgoCD live changes manual-sync, with explicit
+credentials. Initially keep ArgoCD live changes manual-sync, with explicit
 approval of the named Application and target context.
 
 ## Roadmap task boundaries

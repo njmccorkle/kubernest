@@ -124,6 +124,4 @@ If a recreated VM has a new SSH host key, remove its old entry with
 `ssh-keygen -R 192.168.56.11` (use that node's address) before reconnecting.
 
 Host preparation and cluster setup are not yet implemented. Ansible, kubectl,
-and Helm use WSL in this rehearsal workflow. The approved Proxmox architecture
-plans hosted Linux execution for trusted deployment jobs, with laptop bootstrap
-and recovery.
+and Helm use WSL in this rehearsal workflow.

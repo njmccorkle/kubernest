@@ -1,9 +1,8 @@
 # Kubernest: homelab k3s cluster design
 
 > Historical design. The
-> [approved Proxmox architecture](2026-12-01-proxmox-architecture-design.md)
-> replaces the VM-provisioning and execution scope below. See the
-> [current architecture](../../architecture/index.md) and
+> [Proxmox architecture](../../architecture/index.md) replaces the
+> VM-provisioning and execution scope below. See the
 > [active roadmap](../../reference/implementation-roadmap.md) before planning
 > new work. The original content follows unchanged.
 

@@ -2,7 +2,7 @@
 
 > Historical rollout plan. Use the
 > [active Proxmox roadmap](../../reference/implementation-roadmap.md) and
-> [approved design](../specs/2026-12-01-proxmox-architecture-design.md) for new
+> [architecture](../../architecture/index.md) for new
 > work. The original tasks, checkboxes, and validation records below are
 > preserved as history; they do not authorize continuing this sequence or
 > establish current VM health.

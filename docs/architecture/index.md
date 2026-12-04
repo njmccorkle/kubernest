@@ -21,7 +21,7 @@ Everything runs locally from the owner's laptop for now.
 | Guest configuration | Ansible; cloud-init supplies initial access only |
 | Cluster bootstrap | Ansible installs k3s on Alpine and the initial ArgoCD |
 | In-cluster reconciliation | ArgoCD after the bootstrap handoff; manual sync initially |
-| Tailscale | Owner-created VM; not connected to CI |
+| Tailscale | Owner-created VM |
 
 ```mermaid
 flowchart LR
@@ -71,13 +71,10 @@ Owner-reported and unverified against the live system:
 Pulumi Cloud stores private state; marked Pulumi secrets are encrypted but
 ordinary metadata is not. Keep state exports, tokens, and keys out of Git.
 Kubernetes secrets committed to Git use Sealed Secrets, with private keys
-outside Git. Hosted-backend failure blocks infrastructure updates, not running
-workloads.
+outside Git.
 
 ## Historical cluster decisions
 
 [ADR 0002](../decisions/0002-cluster-bootstrap-and-networking.md) records earlier
-k3s, API DNS, MetalLB, and Traefik decisions. This architecture supersedes its
-VM lifecycle assignment and does not select replacement versions, addresses, or
-a Traefik owner yet. The [original design](../superpowers/specs/2026-12-01-proxmox-architecture-design.md)
-describes the deferred fuller approach.
+k3s, API DNS, MetalLB, and Traefik decisions. Its VM lifecycle assignment is
+superseded; its versions and addresses are not verified inputs.

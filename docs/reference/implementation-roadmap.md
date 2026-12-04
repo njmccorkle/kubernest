@@ -24,12 +24,6 @@ Tasks 3-6 have not started and are not approved.
 | 5. k3s on Alpine | Ansible guest preparation and k3s install on new VMs; generalise the Ubuntu-only preflight | Not started; not approved |
 | 6. ArgoCD bootstrap | Ansible installs ArgoCD; manual sync initially | Not started; not approved |
 
-## Deferred backlog
-
-Not scheduled: GitHub settings as Pulumi code, hosted deployment runners and
-private connectivity, protected environments and OIDC, TLS CA pinning,
-least-privilege Proxmox API role, and recovery runbooks.
-
 ## Approval boundaries
 
 Show the complete proposed scope and plan before asking for approval. Approval
@@ -42,6 +36,5 @@ approved live change.
 
 ## Scope exclusions
 
-Existing VMs, Proxmox host reconfiguration, TrueNAS migration, workload
-migration, additional-host expansion, and host HA are outside this roadmap. The
-VirtualBox rehearsal remains available and unchanged.
+Existing VMs, Proxmox host reconfiguration, and TrueNAS are outside this
+roadmap.
