@@ -11,7 +11,7 @@ settings = load_settings(
      if config.get(key) is not None}
 )
 
-vm = proxmoxve.vm.VmLegacy(
+vm = proxmoxve.VmLegacy(
     "dev-vm",
     node_name=settings.node,
     vm_id=settings.vm_id,
@@ -20,11 +20,11 @@ vm = proxmoxve.vm.VmLegacy(
     tags=["kubernest", "dev"],
     started=True,
     on_boot=False,
-    agent=proxmoxve.vm.VmLegacyAgentArgs(enabled=False),
-    cpu=proxmoxve.vm.VmLegacyCpuArgs(cores=settings.cores, type="x86-64-v2-AES"),
-    memory=proxmoxve.vm.VmLegacyMemoryArgs(dedicated=settings.memory_mb),
+    agent=proxmoxve.VmLegacyAgentArgs(enabled=False),
+    cpu=proxmoxve.VmLegacyCpuArgs(cores=settings.cores, type="x86-64-v2-AES"),
+    memory=proxmoxve.VmLegacyMemoryArgs(dedicated=settings.memory_mb),
     disks=[
-        proxmoxve.vm.VmLegacyDiskArgs(
+        proxmoxve.VmLegacyDiskArgs(
             interface="virtio0",
             datastore_id=settings.storage,
             import_from=settings.image_file_id,
@@ -33,15 +33,15 @@ vm = proxmoxve.vm.VmLegacy(
             discard="on",
         )
     ],
-    network_devices=[proxmoxve.vm.VmLegacyNetworkDeviceArgs(bridge=settings.bridge)],
-    initialization=proxmoxve.vm.VmLegacyInitializationArgs(
+    network_devices=[proxmoxve.VmLegacyNetworkDeviceArgs(bridge=settings.bridge)],
+    initialization=proxmoxve.VmLegacyInitializationArgs(
         datastore_id=settings.storage,
         ip_configs=[
-            proxmoxve.vm.VmLegacyInitializationIpConfigArgs(
-                ipv4=proxmoxve.vm.VmLegacyInitializationIpConfigIpv4Args(address="dhcp")
+            proxmoxve.VmLegacyInitializationIpConfigArgs(
+                ipv4=proxmoxve.VmLegacyInitializationIpConfigIpv4Args(address="dhcp")
             )
         ],
-        user_account=proxmoxve.vm.VmLegacyInitializationUserAccountArgs(
+        user_account=proxmoxve.VmLegacyInitializationUserAccountArgs(
             username="alpine",
             keys=[settings.ssh_public_key],
         ),
