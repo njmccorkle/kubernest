@@ -14,6 +14,11 @@ ArgoCD are planned and not implemented.
 
 Everything runs locally from the owner's laptop for now.
 
+The initial cluster uses three Alpine k3s server nodes with embedded etcd.
+All three also run application workloads. Start with 2 vCPUs and 4 GiB RAM
+per VM, allocating 12 GiB RAM across the cluster; adjust sizing based on
+measured workload usage.
+
 Use disposable Proxmox VMs for rehearsal, with the same Pulumi and Ansible
 definitions as production and environment-specific configuration.
 

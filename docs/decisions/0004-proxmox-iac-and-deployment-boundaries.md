@@ -28,6 +28,9 @@ laptop.
   and the initial ArgoCD bootstrap.
 - Use ArgoCD for in-cluster configuration after the bootstrap handoff, with
   manual sync initially.
+- Use three k3s server nodes with embedded etcd, with application workloads
+  running on all three. Start with 2 vCPUs and 4 GiB RAM per VM, subject to
+  measured workload usage.
 - Use Alpine Linux as the first-pass guest OS for its small footprint. Keep the
   image a single Pulumi/Ansible variable so Ubuntu remains a cheap fallback.
   The existing Ansible preflight requires Ubuntu 24.04 and must be generalised
@@ -50,7 +53,7 @@ get explicit approval before each live apply.
 - Updates depend on the laptop and on Pulumi Cloud availability.
 - Alpine trades some Ansible and k3s prerequisite work for a smaller footprint.
 - Pulumi provider compatibility with PVE `9.3.1`, storage, the template, and
-  sizing remain to be verified during implementation.
+  workload capacity remain to be verified during implementation.
 
 ## References
 
