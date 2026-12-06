@@ -34,7 +34,7 @@ subsequent in-cluster configuration after the bootstrap handoff.
 Represent permanent infrastructure changes in the repository rather than
 leaving manual changes outside those paths.
 
-Keep rehearsal and production on shared definitions. Express environment
+Keep dev and production on shared definitions. Express environment
 differences through Pulumi configuration, inventories, and values overlays
 instead of duplicating implementations.
 

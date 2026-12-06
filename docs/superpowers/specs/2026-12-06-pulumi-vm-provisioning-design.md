@@ -11,7 +11,7 @@ cloud-init VM on Proxmox from the owner's laptop, with Pulumi Cloud state.
 ## Goals
 
 - A `pulumi/` project (Python, `pulumi-proxmoxve` 8.x) defining one VM.
-- Non-secret configuration in `Pulumi.rehearsal.yaml`; credentials only in
+- Non-secret configuration in `Pulumi.dev.yaml`; credentials only in
   environment variables.
 - TLS verification stays on.
 - A runbook for token setup, preview, up, destroy, and rollback.

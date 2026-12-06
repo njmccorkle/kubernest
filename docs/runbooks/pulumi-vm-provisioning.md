@@ -14,12 +14,12 @@ tested; the first live `pulumi up` is not yet approved or run.
   `alpine-3.25.0-x86_64-cloudinit-r0.qcow2` is in its import folder, so the
   disk can use `local:import/<file>`.
 - The laptop trusts the Proxmox CA. Do not disable TLS verification.
-- A public key for initial access in `pulumi/Pulumi.rehearsal.yaml`
+- A public key for initial access in `pulumi/Pulumi.dev.yaml`
   (`kubernest:ssh_public_key`).
 
 ## Target environment
 
-- Pulumi stack `njmccorkle/rehearsal`.
+- Pulumi stack `njmccorkle/dev`.
 - Proxmox node `pve` at `https://pve.mccorkle.co:8006/`, storage `ssd2`,
   bridge `vmbr0`, VM ID `9000`.
 
@@ -38,7 +38,7 @@ Never commit tokens. They exist only in the shell session.
 
 ```powershell
 cd pulumi
-pulumi stack select njmccorkle/rehearsal --create
+pulumi stack select njmccorkle/dev --create
 pulumi preview
 ```
 

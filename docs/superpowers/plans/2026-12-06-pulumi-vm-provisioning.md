@@ -4,7 +4,7 @@
 
 **Goal:** Define one disposable Alpine cloud-init Proxmox VM in Pulumi/Python, previewable from the laptop.
 
-**Architecture:** A `pulumi/` project with one `proxmoxve.vm.VirtualMachine` whose disk imports the uploaded qcow2. Config lives in `Pulumi.rehearsal.yaml`; the API token comes from environment variables.
+**Architecture:** A `pulumi/` project with one `proxmoxve.vm.VirtualMachine` whose disk imports the uploaded qcow2. Config lives in `Pulumi.dev.yaml`; the API token comes from environment variables.
 
 **Tech Stack:** Python, Pulumi, `pulumi-proxmoxve` 8.x, pytest, MkDocs.
 
@@ -31,7 +31,7 @@
 ### Task 1: Pulumi project and VM definition
 
 **Files:**
-- Create: `pulumi/Pulumi.yaml`, `pulumi/Pulumi.rehearsal.yaml`, `pulumi/requirements.txt`, `pulumi/vm_config.py`, `pulumi/__main__.py`
+- Create: `pulumi/Pulumi.yaml`, `pulumi/Pulumi.dev.yaml`, `pulumi/requirements.txt`, `pulumi/vm_config.py`, `pulumi/__main__.py`
 - Test: `pulumi/tests/test_vm_config.py`
 
 **Interfaces:**
@@ -41,7 +41,7 @@
 - [ ] **Step 2: Run** `python -m pytest pulumi/tests -v` from a venv with `pulumi/requirements.txt`. Expected: FAIL (module missing).
 - [ ] **Step 3: Implement** `load_settings` using `config.require`/`require_int` with defaults `cores=2`, `memory_mb=4096`; reads the public key text from config value `ssh_public_key`.
 - [ ] **Step 4: Implement** `__main__.py` creating the VM: `node_name=pve`, `cpu.cores`, `memory.dedicated`, disk on `ssd2` with `import_from` the image file ID, `network_devices` on `vmbr0`, `initialization` with DHCP and user `alpine` plus key, `agent.enabled=False`. Export `vm_id` and `mac_address`.
-- [ ] **Step 5: Add** `Pulumi.rehearsal.yaml` with non-secret values: node, storage, bridge, image file ID (`local:import/alpine-3.25.0-x86_64-cloudinit-r0.qcow2`), VM ID, hostname.
+- [ ] **Step 5: Add** `Pulumi.dev.yaml` with non-secret values: node, storage, bridge, image file ID (`local:import/alpine-3.25.0-x86_64-cloudinit-r0.qcow2`), VM ID, hostname.
 - [ ] **Step 6: Run** the tests again. Expected: PASS.
 - [ ] **Step 7: Commit** `feat(pulumi): define disposable Alpine VM`.
 
@@ -51,7 +51,7 @@
 - Create: `docs/runbooks/pulumi-vm-provisioning.md`
 - Modify: `mkdocs.yml`, `docs/architecture/index.md`, `docs/decisions/0004-proxmox-iac-and-deployment-boundaries.md`, `docs/reference/implementation-roadmap.md`, `.gitignore` (only if needed)
 
-- [ ] **Step 1: Confirm target** with the owner (Proxmox `pve`, stack `njmccorkle/rehearsal`), then run `pulumi preview --stack rehearsal` with the token in env vars. Expected: one VM to create, or a documented import error.
+- [ ] **Step 1: Confirm target** with the owner (Proxmox `pve`, stack `njmccorkle/dev`), then run `pulumi preview --stack dev` with the token in env vars. Expected: one VM to create, or a documented import error.
 - [ ] **Step 2: Write runbook:** prerequisites (token roles, `Import` content type, env vars), commands (`preview`, `up`, `destroy`), expected results, rollback.
 - [ ] **Step 3: Update** architecture, ADR (import instead of clone), and roadmap status to "implemented; live apply awaiting approval". Add the runbook to `mkdocs.yml`.
 - [ ] **Step 4: Run** `python -m mkdocs build --strict`. Expected: success.

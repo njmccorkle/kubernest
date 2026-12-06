@@ -13,27 +13,27 @@ The original decision follows for historical context.
 
 ## Context
 
-The three-node rehearsal cluster needs stable bootstrap settings before Ansible
-host preparation and k3s installation begin. Rehearsal and production must share
+The three-node dev cluster needs stable bootstrap settings before Ansible
+host preparation and k3s installation begin. Dev and production must share
 configuration, with environment-specific addresses and credentials supplied by
 inventories and values overlays.
 
 ## Decision
 
-Pin k3s to `v1.37.2+k3s1`, the current stable release channel value. Rehearsal
+Pin k3s to `v1.37.2+k3s1`, the current stable release channel value. Dev
 and production will use an exact version variable rather than an upgrade
 channel. Upgrades are a separate, reviewed, sequential server operation:
 upgrade one server, verify cluster and etcd health, then continue. Never move
-two or more minor Kubernetes versions in a single rehearsal or production
+two or more minor Kubernetes versions in a single dev or production
 upgrade; use one supported intermediate release and verify between releases
 when the target crosses more than one minor version.
 
 Use an environment-specific stable API DNS name for all three server nodes:
 
-- Rehearsal: `k3s-api.rehearsal.kubernest.test`
+- Dev: `k3s-api.dev.kubernest.test`
 - Production: `k3s-api.mccorkle.co`
 
-Configure the name to resolve to all three server addresses. Rehearsal hosts
+Configure the name to resolve to all three server addresses. Dev hosts
 must receive those three addresses in WSL and server host configuration;
 production DNS and certificates require the owner to confirm the production
 server addresses. Include the API DNS name and every server address in the
@@ -57,7 +57,7 @@ extends that design by managing repeatable production VM definitions through
 Ansible. The production inventory and target addresses remain blocked until
 the owner provides them.
 
-Rehearsal VM budgets remain 2 vCPUs and 3072 MB memory per node. Host memory
+Dev VM budgets remain 2 vCPUs and 3072 MB memory per node. Host memory
 must be measured before platform services are added. Each node needs at least
 40 GB of usable root storage for Kubernetes, container images, and local
 state; Longhorn storage is separate and must not share the disk or partition
@@ -75,5 +75,5 @@ and node addresses.
 
 The Traefik chart is controlled by k3s and shared Ansible configuration,
 preventing drift between a k3s-managed chart and an ArgoCD-managed chart.
-The 40 GB rehearsal root-storage minimum must be checked by preflight before
+The 40 GB dev root-storage minimum must be checked by preflight before
 bootstrap.

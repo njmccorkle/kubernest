@@ -22,7 +22,7 @@ All three also run application workloads. Start with 2 vCPUs and 4 GiB RAM
 per VM, allocating 12 GiB RAM across the cluster; adjust sizing based on
 measured workload usage.
 
-Use disposable Proxmox VMs for rehearsal, with the same Pulumi and Ansible
+Use disposable Proxmox VMs for dev, with the same Pulumi and Ansible
 definitions as production and environment-specific configuration.
 
 | Layer | Ownership |

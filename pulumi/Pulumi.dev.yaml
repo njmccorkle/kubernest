@@ -4,5 +4,5 @@ config:
   kubernest:bridge: vmbr0
   kubernest:image_file_id: local:import/alpine-3.25.0-x86_64-cloudinit-r0.qcow2
   kubernest:vm_id: "9000"
-  kubernest:hostname: kubernest-rehearsal
+  kubernest:hostname: kubernest-dev
   kubernest:ssh_public_key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINDDxMH/4BUobK7qC7oh3u1Wm+rKevvmsFa7qwQy6uiM njmcc@lappy786

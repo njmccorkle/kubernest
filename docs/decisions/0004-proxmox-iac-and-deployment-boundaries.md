@@ -37,7 +37,7 @@ laptop.
   The existing Ansible preflight requires Ubuntu 24.04 and must be generalised
   when Alpine is implemented.
 - The owner creates a Tailscale VM as part of this work.
-- Use disposable Proxmox VMs for rehearsal. Keep rehearsal and production on
+- Use disposable Proxmox VMs for dev. Keep dev and production on
   shared definitions, with differences in
   Pulumi configuration, inventories, and values overlays.
 - Existing VMs, the Proxmox host, and TrueNAS are not managed.

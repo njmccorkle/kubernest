@@ -12,12 +12,12 @@ settings = load_settings(
 )
 
 vm = proxmoxve.vm.VmLegacy(
-    "rehearsal-vm",
+    "dev-vm",
     node_name=settings.node,
     vm_id=settings.vm_id,
     name=settings.hostname,
-    description="Disposable rehearsal VM managed by Pulumi",
-    tags=["kubernest", "rehearsal"],
+    description="Disposable dev VM managed by Pulumi",
+    tags=["kubernest", "dev"],
     started=True,
     on_boot=False,
     agent=proxmoxve.vm.VmLegacyAgentArgs(enabled=False),

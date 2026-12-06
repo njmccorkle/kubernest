@@ -8,7 +8,7 @@ REQUIRED = {
     "bridge": "vmbr0",
     "image_file_id": "local:import/alpine.qcow2",
     "vm_id": "9000",
-    "hostname": "kubernest-rehearsal",
+    "hostname": "kubernest-dev",
     "ssh_public_key": "ssh-ed25519 AAAA test",
 }
 
