@@ -2,7 +2,7 @@
 
 Create and destroy one disposable Alpine cloud-init VM on Proxmox from the
 laptop. The Pulumi project is in `pulumi/`. The code is written and unit
-tested; the first live `pulumi up` is not yet approved or run.
+tested; VM 9000 has been successfully created and destroyed with Pulumi.
 
 ## Prerequisites
 
@@ -28,7 +28,9 @@ that default.
 - Proxmox node `pve` at `https://pve.mccorkle.co:8006/`, storage `ssd2`,
   bridge `vmbr0`, VM ID `9000`.
 
-Confirm the target and get explicit approval before `up` or `destroy`.
+For unattended dev `up` or `destroy`, follow the bounded exception in
+`AGENTS.md`. Any operation outside that exception requires explicit approval
+of its target before applying.
 
 ## Set credentials
 
@@ -51,7 +53,7 @@ Expected: one `proxmoxve:vm:VmLegacy` to create and no other changes. If the
 preview fails because the image cannot be imported, check the Import content
 type and file location on `local`.
 
-## Create and destroy (requires approval)
+## Create and destroy
 
 ```powershell
 pulumi up
