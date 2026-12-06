@@ -1,15 +1,21 @@
 # Kubernest
 
-Repository for a planned three-node k3s homelab, with Ansible host provisioning
-and ArgoCD-managed cluster resources.
+Repository for a planned Proxmox-backed k3s homelab: Pulumi/Python (Pulumi
+Cloud state) for new VMs, Ansible for guest configuration and k3s on Alpine, and
+ArgoCD for cluster resources. Everything runs locally from the owner's laptop
+for now.
 
-The repository currently contains the cluster design, contribution workflows,
-and documentation tooling. Cluster provisioning and deployment are not implemented.
+The repository contains documentation, contribution workflows, and reusable
+Ansible connectivity/preflight playbooks. Proxmox provisioning and cluster
+deployment are not implemented.
 
 ## Documentation
 
 Start with the [documentation home](docs/index.md) or
-[local setup guide](docs/getting-started/index.md).
+[local setup guide](docs/getting-started/index.md). See the
+[planned architecture](docs/architecture/index.md) and
+[active roadmap](docs/reference/implementation-roadmap.md) for the approved
+direction and task boundaries.
 
 To preview the site from the repository root in PowerShell:
 
