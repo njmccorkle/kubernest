@@ -21,7 +21,8 @@ laptop.
 
 - Use Pulumi with Python for new Proxmox VM lifecycle and cloud-init, with
   Pulumi Cloud (free tier) holding state. Run Pulumi from the owner's laptop.
-- Provision VMs by cloning a cloud-init-enabled image. cloud-init sets only
+- Provision VMs from a cloud-init-enabled image, imported directly into each
+  VM disk (updated during Task 3; no manual template). cloud-init sets only
   initial access and network identity; see
   [cloud-init](../architecture/index.md#cloud-init).
 - Use Ansible, run from the laptop, for guest configuration, k3s installation,

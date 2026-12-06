@@ -5,11 +5,11 @@ This is the active roadmap for the Proxmox architecture in
 
 ## Current task
 
-**Task 2, simplify the architecture and record discovery, is complete.** It is
-documentation only.
+**Task 3, local Pulumi VM provisioning, is approved and in progress.** The
+Pulumi project and runbook are written; the live preview, `up`, and `destroy`
+are pending the owner's explicit approval of the target.
 
-**Next task: Task 3, local Pulumi VM provisioning, awaiting separate approval.**
-Tasks 3-6 have not started and are not approved.
+Tasks 4-6 have not started and are not approved.
 
 ## Tasks
 
@@ -17,7 +17,7 @@ Tasks 3-6 have not started and are not approved.
 | --- | --- | --- |
 | 1. Record architecture | Original design, ADR, and ownership rules | Complete; documentation only |
 | 2. Simplify and record discovery | Reduced scope and known Proxmox inputs | Complete; documentation only |
-| 3. Local VM provisioning | Pulumi/Python project with Pulumi Cloud state; one disposable Alpine cloud-init VM created and destroyed from the laptop | Not started; not approved |
+| 3. Local VM provisioning | Pulumi/Python project with Pulumi Cloud state; one disposable Alpine cloud-init VM created and destroyed from the laptop | In progress; code written, live apply pending |
 | 4. Tailscale VM | Owner-created Tailscale VM, documented; Ansible configuration if wanted | Not started; not approved |
 | 5. k3s on Alpine | Ansible guest preparation and k3s install on new VMs; generalise the Ubuntu-only preflight | Not started; not approved |
 | 6. ArgoCD bootstrap | Ansible installs ArgoCD; manual sync initially | Not started; not approved |

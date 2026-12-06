@@ -2,6 +2,8 @@ site_name: Kubernest
 site_description: Homelab cluster architecture, documentation, and runbooks.
 repo_url: https://github.com/njmccorkle/kubernest
 docs_dir: docs
+exclude_docs: |
+  superpowers/
 site_dir: site
 strict: true
 
@@ -27,6 +29,7 @@ nav:
   - Architecture: architecture/index.md
   - Runbooks:
       - Documentation site: runbooks/documentation-site.md
+      - Pulumi VM provisioning: runbooks/pulumi-vm-provisioning.md
   - Reference:
       - Documentation conventions: reference/documentation.md
       - Node requirements: reference/node-requirements.md

@@ -1,0 +1,71 @@
+# Pulumi VM provisioning
+
+Create and destroy one disposable Alpine cloud-init VM on Proxmox from the
+laptop. The Pulumi project is in `pulumi/`. The code is written and unit
+tested; the first live `pulumi up` is not yet approved or run.
+
+## Prerequisites
+
+- Pulumi CLI logged in to Pulumi Cloud (`pulumi whoami`).
+- Python venv with `pulumi/requirements.txt` installed in `pulumi/venv`.
+- A dedicated Proxmox user `pulumi@pve` and API token, with `PVEVMAdmin` on
+  `/` and `PVEDatastoreUser` on `/storage/ssd2` and `/storage/local`.
+- Storage `local` has the **Import** content type, and the cloud image
+  `alpine-3.25.0-x86_64-cloudinit-r0.qcow2` is in its import folder, so the
+  disk can use `local:import/<file>`.
+- The laptop trusts the Proxmox CA. Do not disable TLS verification.
+- A public key for initial access in `pulumi/Pulumi.rehearsal.yaml`
+  (`kubernest:ssh_public_key`).
+
+## Target environment
+
+- Pulumi stack `njmccorkle/rehearsal`.
+- Proxmox node `pve` at `https://pve.mccorkle.co:8006/`, storage `ssd2`,
+  bridge `vmbr0`, VM ID `9000`.
+
+Confirm the target and get explicit approval before `up` or `destroy`.
+
+## Set credentials
+
+```powershell
+$env:PROXMOX_VE_ENDPOINT = "https://pve.mccorkle.co:8006/"
+$env:PROXMOX_VE_API_TOKEN = "pulumi@pve!kubernest=<secret>"
+```
+
+Never commit tokens. They exist only in the shell session.
+
+## Preview
+
+```powershell
+cd pulumi
+pulumi stack select njmccorkle/rehearsal --create
+pulumi preview
+```
+
+Expected: one `proxmoxve:vm:VmLegacy` to create and no other changes. If the
+preview fails because the image cannot be imported, check the Import content
+type and file location on `local`.
+
+## Create and destroy (requires approval)
+
+```powershell
+pulumi up
+pulumi destroy
+```
+
+Expected: the VM appears in Proxmox with the cloud-init user `alpine`. Find its
+DHCP address in OPNsense or the Proxmox UI (the guest agent is off), then
+`ssh -i ~/.ssh/kubernest-pulumi alpine@<address>`.
+
+## Rollback
+
+`pulumi destroy` removes the VM and its disk. If state and Proxmox disagree,
+run `pulumi refresh`. If a VM remains after a failed run, delete VM `9000` in
+the Proxmox UI and run `pulumi refresh`.
+
+## Unit tests
+
+```powershell
+cd pulumi
+venv\Scripts\python -m pytest tests -q
+```
