@@ -56,6 +56,22 @@ Public contribution checks must have no lab access or infrastructure/backend
 credentials. Initially keep ArgoCD live changes manual-sync, with explicit
 approval of the named Application and target context.
 
+### Bounded unattended apply (dev only)
+
+Copilot may run `pulumi up --yes` and `pulumi destroy --yes` without per-run
+approval only when ALL of these hold:
+
+- Stack is exactly `njmccorkle/kubernest/dev`; Proxmox node `pve`; VM ID 9000.
+- Credentials come from the launching environment (`PROXMOX_VE_ENDPOINT`,
+  `PROXMOX_VE_API_TOKEN`), never committed or printed.
+- Run `pulumi preview` first. Stop if it would create, change, or delete any
+  resource other than `dev-vm` (VM 9000).
+- Scope is the current roadmap task. No other stacks, Ansible, ArgoCD, or
+  existing VMs.
+- Stop after 5 consecutive failed applies and report.
+- The exception does not apply to production or any other stack.
+- Merging a PR still does not imply approval to apply.
+
 ## Roadmap task boundaries
 
 Treat the implementation roadmap as a sequence of separately approved tasks.
