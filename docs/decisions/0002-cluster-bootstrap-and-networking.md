@@ -18,10 +18,6 @@ host preparation and k3s installation begin. Rehearsal and production must share
 configuration, with environment-specific addresses and credentials supplied by
 inventories and values overlays.
 
-The rehearsal host-only network is `192.168.56.0/24`. It contains node addresses
-`192.168.56.11` through `192.168.56.13` and is reachable from the Windows host
-and WSL, but it is not a LAN-facing network.
-
 ## Decision
 
 Pin k3s to `v1.37.2+k3s1`, the current stable release channel value. Rehearsal
@@ -43,16 +39,10 @@ production DNS and certificates require the owner to confirm the production
 server addresses. Include the API DNS name and every server address in the
 server certificate SAN list.
 
-Use MetalLB for `LoadBalancer` services. Reserve these non-overlapping ranges:
-
-- Rehearsal: `192.168.56.50-192.168.56.99`
-- Production: a separate owner-approved `/29` or `/28` on the production LAN;
-  do not reuse rehearsal or node addresses
-
-MetalLB is inactive outside the host-only rehearsal network and therefore does
-not expose rehearsal services to the LAN. k3s `servicelb` is not enabled.
-Production service access remains subject to MetalLB, firewall, and LAN routing
-configuration.
+Use MetalLB for `LoadBalancer` services, with environment-specific,
+owner-approved address pools that do not overlap node addresses.
+k3s `servicelb` is not enabled. Service access remains subject to MetalLB,
+firewall, and LAN routing configuration.
 
 Keep Traefik bundled and managed by k3s. There will be one Traefik
 configuration owner: k3s `HelmChartConfig` content installed and pinned through
@@ -80,9 +70,8 @@ Ansible can derive k3s configuration from the exact version and environment
 inventory variables. The stable API name gives the three server nodes one
 configuration interface, while all server addresses remain certificate SANs.
 
-The rehearsal LoadBalancer pool is disjoint from node addresses but remains
-isolated behind host-only networking. Production pool selection cannot proceed
-until production LAN, WSL, host, and node ranges are confirmed.
+Service address pool selection requires confirmation of the target network
+and node addresses.
 
 The Traefik chart is controlled by k3s and shared Ansible configuration,
 preventing drift between a k3s-managed chart and an ArgoCD-managed chart.

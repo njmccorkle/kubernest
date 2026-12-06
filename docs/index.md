@@ -6,9 +6,8 @@ and ArgoCD for in-cluster configuration, all run locally for now.
 
 ## Current status
 
-This repository contains documentation and contribution workflows, plus a
-Vagrant/VirtualBox rehearsal definition and Ansible connectivity/preflight
-tooling. Historical rehearsal results do not establish current VM health.
+This repository contains documentation, contribution workflows, and reusable
+Ansible connectivity/preflight playbooks.
 
 Proxmox provisioning, Pulumi, k3s, and ArgoCD are not implemented. Instructions for future infrastructure must be
 labelled as planned until implementation exists.
@@ -21,6 +20,3 @@ labelled as planned until implementation exists.
 - [Documentation runbook](runbooks/documentation-site.md): build, verify, and troubleshoot the site.
 - [Documentation conventions](reference/documentation.md): page locations, links, and Mermaid diagrams.
 - [Architecture decision](decisions/0004-proxmox-iac-and-deployment-boundaries.md): IaC ownership and scope.
-
-The [initial cluster design](superpowers/specs/2026-11-25-kubernest-design.md) remains
-available as history.

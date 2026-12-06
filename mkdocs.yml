@@ -34,12 +34,5 @@ nav:
   - Decisions:
       - Use MkDocs: decisions/0001-use-mkdocs.md
       - Cluster bootstrap and networking: decisions/0002-cluster-bootstrap-and-networking.md
-      - Rehearsal node resource floors: decisions/0003-rehearsal-node-resource-floors.md
+      - Node resource floors: decisions/0003-rehearsal-node-resource-floors.md
       - Proxmox IaC and deployment boundaries: decisions/0004-proxmox-iac-and-deployment-boundaries.md
-  - Design history:
-      - Initial cluster design: superpowers/specs/2026-11-25-kubernest-design.md
-      - VirtualBox VM setup: superpowers/specs/2026-11-26-virtualbox-vm-setup-design.md
-  - Implementation plans:
-      - VirtualBox VM setup: superpowers/plans/2026-11-26-virtualbox-vm-setup.md
-      - Historical end-to-end rollout: superpowers/plans/2026-11-26-kubernest-implementation.md
-      - Shared Ansible inventory: superpowers/plans/2026-11-27-ansible-rehearsal-inventory.md

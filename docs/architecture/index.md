@@ -6,14 +6,16 @@ The repository contains a MkDocs documentation site, a CI workflow for
 conditional documentation builds and PR-title validation, and a release workflow
 for version tagging on `main`. The workflows do not deploy infrastructure.
 
-The Vagrant/VirtualBox definition and Ansible connectivity/preflight tooling
-for the three-node rehearsal are implemented. Historical checks do not
-establish current VM health. Pulumi, Proxmox provisioning, k3s on Alpine, and
+The reusable Ansible connectivity/preflight playbooks are implemented.
+Pulumi, Proxmox provisioning, k3s on Alpine, and
 ArgoCD are planned and not implemented.
 
 ## Planned architecture
 
 Everything runs locally from the owner's laptop for now.
+
+Use disposable Proxmox VMs for rehearsal, with the same Pulumi and Ansible
+definitions as production and environment-specific configuration.
 
 | Layer | Ownership |
 | --- | --- |

@@ -5,8 +5,8 @@ Cloud state) for new VMs, Ansible for guest configuration and k3s on Alpine, and
 ArgoCD for cluster resources. Everything runs locally from the owner's laptop
 for now.
 
-The repository contains documentation, contribution workflows, and a
-VirtualBox/Ansible rehearsal foundation. Proxmox provisioning and cluster
+The repository contains documentation, contribution workflows, and reusable
+Ansible connectivity/preflight playbooks. Proxmox provisioning and cluster
 deployment are not implemented.
 
 ## Documentation

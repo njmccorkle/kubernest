@@ -12,8 +12,8 @@ be re-checked before Proxmox deployment.
 ## Context
 
 The owner migrated from ESXi to Proxmox VE and reports version `9.3.1`. The
-repository has a Vagrant/VirtualBox rehearsal definition and Ansible
-connectivity/preflight tooling, but no implemented Proxmox, k3s, or ArgoCD
+repository has reusable Ansible connectivity/preflight tooling, but no
+implemented Proxmox, k3s, or ArgoCD
 deployment. The goal is a small, working first step run locally from the
 laptop.
 
@@ -33,7 +33,8 @@ laptop.
   The existing Ansible preflight requires Ubuntu 24.04 and must be generalised
   when Alpine is implemented.
 - The owner creates a Tailscale VM as part of this work.
-- Keep rehearsal and production on shared definitions, with differences in
+- Use disposable Proxmox VMs for rehearsal. Keep rehearsal and production on
+  shared definitions, with differences in
   Pulumi configuration, inventories, and values overlays.
 - Existing VMs, the Proxmox host, and TrueNAS are not managed.
 

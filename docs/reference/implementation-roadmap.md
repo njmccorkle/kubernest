@@ -1,9 +1,7 @@
 # Implementation roadmap
 
 This is the active roadmap for the Proxmox architecture in
-[ADR 0004](../decisions/0004-proxmox-iac-and-deployment-boundaries.md). It
-replaces the rollout sequence in the
-[historical end-to-end plan](../superpowers/plans/2026-11-26-kubernest-implementation.md).
+[ADR 0004](../decisions/0004-proxmox-iac-and-deployment-boundaries.md).
 
 ## Current task
 
