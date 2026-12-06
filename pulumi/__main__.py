@@ -20,6 +20,7 @@ vm = proxmoxve.VmLegacy(
     tags=["kubernest", "dev"],
     started=True,
     on_boot=False,
+    cdrom=proxmoxve.VmLegacyCdromArgs(file_id="none"),
     agent=proxmoxve.VmLegacyAgentArgs(enabled=False),
     cpu=proxmoxve.VmLegacyCpuArgs(cores=settings.cores, type="x86-64-v2-AES"),
     memory=proxmoxve.VmLegacyMemoryArgs(dedicated=settings.memory_mb),

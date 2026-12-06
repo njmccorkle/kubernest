@@ -19,6 +19,11 @@ tested; the first live `pulumi up` is not yet approved or run.
 
 ## Target environment
 
+The VM explicitly uses an empty virtual CD-ROM (`file_id="none"`). Omitting
+this setting lets the provider default to the host's physical CD-ROM, which
+requires `Sys.Console` at `/`. Do not grant node-console access to work around
+that default.
+
 - Pulumi stack `njmccorkle/dev`.
 - Proxmox node `pve` at `https://pve.mccorkle.co:8006/`, storage `ssd2`,
   bridge `vmbr0`, VM ID `9000`.
