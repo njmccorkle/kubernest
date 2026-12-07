@@ -5,6 +5,7 @@ REQUIRED_KEYS = (
     "node",
     "storage",
     "bridge",
+    "pool_id",
     "image_file_id",
     "vm_id",
     "hostname",
@@ -17,6 +18,7 @@ class VmSettings:
     node: str
     storage: str
     bridge: str
+    pool_id: str
     image_file_id: str
     vm_id: int
     hostname: str
@@ -33,6 +35,7 @@ def load_settings(values: Mapping[str, str]) -> VmSettings:
         node=values["node"],
         storage=values["storage"],
         bridge=values["bridge"],
+        pool_id=values["pool_id"],
         image_file_id=values["image_file_id"],
         vm_id=int(values["vm_id"]),
         hostname=values["hostname"],

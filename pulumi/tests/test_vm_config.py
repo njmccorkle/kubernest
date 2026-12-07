@@ -6,6 +6,7 @@ REQUIRED = {
     "node": "pve",
     "storage": "ssd2",
     "bridge": "vmbr0",
+    "pool_id": "kubernest/dev",
     "image_file_id": "local:import/alpine.qcow2",
     "vm_id": "9000",
     "hostname": "kubernest-dev",
