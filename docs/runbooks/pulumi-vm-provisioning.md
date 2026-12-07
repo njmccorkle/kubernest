@@ -19,6 +19,10 @@ tested; VM 9000 has been successfully created and destroyed with Pulumi.
 
 ## Target environment
 
+Do not set VM `tags`. Proxmox checks `VM.Config.Options` on `/vms/<id>` for
+tags before the VM joins its pool, so pool-scoped permissions fail with a 403.
+The pool identifies the environment instead.
+
 The VM explicitly uses an empty virtual CD-ROM (`file_id="none"`). Omitting
 this setting lets the provider default to the host's physical CD-ROM, which
 requires `Sys.Console` at `/`. Do not grant node-console access to work around
@@ -26,7 +30,10 @@ that default.
 
 - Pulumi stack `njmccorkle/dev`.
 - Proxmox node `pve` at `https://pve.mccorkle.co:8006/`, storage `ssd2`,
-  bridge `vmbr0`, VM ID `9000`.
+  bridge `vmbr0`, VM ID `9000`, resource pool `kubernest/dev` (a child of the
+  `kubernest` pool; `production` uses a separate `kubernest/prod` pool). The
+  pool must exist before `pulumi up`; create it in the Proxmox UI under
+  Datacenter → Permissions → Pools.
 
 For unattended dev `up` or `destroy`, follow the bounded exception in
 `AGENTS.md`. Any operation outside that exception requires explicit approval
