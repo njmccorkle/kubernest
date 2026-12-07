@@ -11,11 +11,15 @@
 | `docs/runbooks/` | Operational procedures for existing tooling and infrastructure |
 | `docs/reference/` | Configuration options, inventories, ports, and repository conventions |
 | `docs/decisions/` | Numbered architecture decision records for consequential choices |
-| `docs/superpowers/specs/` | Historical design intent, separate from current operational guidance |
 
 Create a page when it has useful content, not to fill a directory.
 Use numbered decision filenames such as `0001-use-mkdocs.md`.
 Record the decision's status, context, choice, and consequences.
+
+Keep workflow-generated specs, implementation plans, and execution checklists
+in session artifact storage outside the repository. Commit a standalone spec
+only when the user explicitly requests it as a maintained project deliverable.
+Keep the active roadmap and durable decisions in the repository.
 
 ## Editing
 

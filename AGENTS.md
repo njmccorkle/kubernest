@@ -34,7 +34,7 @@ subsequent in-cluster configuration after the bootstrap handoff.
 Represent permanent infrastructure changes in the repository rather than
 leaving manual changes outside those paths.
 
-Keep rehearsal and production on shared definitions. Express environment
+Keep dev and production on shared definitions. Express environment
 differences through Pulumi configuration, inventories, and values overlays
 instead of duplicating implementations.
 
@@ -55,6 +55,22 @@ Merging a PR alone does not imply approval to apply infrastructure changes.
 Public contribution checks must have no lab access or infrastructure/backend
 credentials. Initially keep ArgoCD live changes manual-sync, with explicit
 approval of the named Application and target context.
+
+### Bounded unattended apply (dev only)
+
+Copilot may run `pulumi up --yes` and `pulumi destroy --yes` without per-run
+approval only when ALL of these hold:
+
+- Stack is exactly `njmccorkle/kubernest/dev`; Proxmox node `pve`; VM ID 9000.
+- Credentials come from the launching environment (`PROXMOX_VE_ENDPOINT`,
+  `PROXMOX_VE_API_TOKEN`), never committed or printed.
+- Run `pulumi preview` first. Stop if it would create, change, or delete any
+  resource other than `dev-vm` (VM 9000).
+- Scope is the current roadmap task. No other stacks, Ansible, ArgoCD, or
+  existing VMs.
+- Stop after 5 consecutive failed applies and report.
+- The exception does not apply to production or any other stack.
+- Merging a PR still does not imply approval to apply.
 
 ## Roadmap task boundaries
 
@@ -89,6 +105,15 @@ are not encrypted and must not be committed as a substitute for Sealed Secrets.
 
 ## Documentation
 
+Do not commit workflow-generated specs, implementation plans, or task-by-task
+execution checklists. Keep these in the Copilot session's artifact storage,
+outside the repository. This rule overrides skill instructions to write or
+commit artifacts under `docs/superpowers/specs/` or `docs/superpowers/plans/`.
+Before committing, inspect the staged file list and exclude these artifacts.
+Commit a standalone spec only when the user explicitly requests it as a
+maintained project deliverable. Keep the active roadmap, durable architecture
+decisions, current behavior documentation, and runbooks in the repository.
+
 Use MkDocs for the documentation site. Keep the root README short and put
 durable documentation in these locations:
 
@@ -98,7 +123,6 @@ durable documentation in these locations:
 - `docs/runbooks/`: operational procedures.
 - `docs/reference/`: configuration and repository conventions.
 - `docs/decisions/`: numbered architecture decision records.
-- `docs/superpowers/specs/`: historical design intent, not current runbooks.
 
 Update affected documentation in the same PR as behavior or configuration.
 Describe implemented behavior as current and label planned work explicitly.

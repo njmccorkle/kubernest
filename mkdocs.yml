@@ -27,6 +27,7 @@ nav:
   - Architecture: architecture/index.md
   - Runbooks:
       - Documentation site: runbooks/documentation-site.md
+      - Pulumi VM provisioning: runbooks/pulumi-vm-provisioning.md
   - Reference:
       - Documentation conventions: reference/documentation.md
       - Node requirements: reference/node-requirements.md
@@ -34,5 +35,5 @@ nav:
   - Decisions:
       - Use MkDocs: decisions/0001-use-mkdocs.md
       - Cluster bootstrap and networking: decisions/0002-cluster-bootstrap-and-networking.md
-      - Node resource floors: decisions/0003-rehearsal-node-resource-floors.md
+      - Node resource floors: decisions/0003-dev-node-resource-floors.md
       - Proxmox IaC and deployment boundaries: decisions/0004-proxmox-iac-and-deployment-boundaries.md

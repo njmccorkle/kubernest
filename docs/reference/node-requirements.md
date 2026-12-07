@@ -3,7 +3,7 @@
 ## Inventory groups
 
 Shared playbooks target the environment-neutral `k3s_nodes` group. Each
-environment inventory also defines an environment group, such as `rehearsal`,
+environment inventory also defines an environment group, such as `dev`,
 that holds addresses, the SSH user, the private-key lookup, host-key behavior,
 and any resource overrides.
 
@@ -42,4 +42,4 @@ preparation.
 Put overrides in the inventory's `group_vars` directory. Variables defined
 inside the inventory file rank below the playbook-adjacent `group_vars/all`, so
 the shared defaults would win. The shared resource floors are recorded in
-[0003](../decisions/0003-rehearsal-node-resource-floors.md).
+[0003](../decisions/0003-dev-node-resource-floors.md).

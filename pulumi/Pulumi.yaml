@@ -1,0 +1,7 @@
+name: kubernest
+description: Disposable Proxmox VMs for the kubernest lab
+runtime:
+  name: python
+  options:
+    toolchain: pip
+    virtualenv: venv

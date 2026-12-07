@@ -6,8 +6,11 @@ The repository contains a MkDocs documentation site, a CI workflow for
 conditional documentation builds and PR-title validation, and a release workflow
 for version tagging on `main`. The workflows do not deploy infrastructure.
 
-The reusable Ansible connectivity/preflight playbooks are implemented.
-Pulumi, Proxmox provisioning, k3s on Alpine, and
+The reusable Ansible connectivity/preflight playbooks are implemented. A
+Pulumi project in `pulumi/` defines one disposable Alpine VM; its first live
+apply is pending approval (see the
+[runbook](../runbooks/pulumi-vm-provisioning.md)). The VM disk imports the
+uploaded cloud image directly instead of cloning a template. k3s on Alpine and
 ArgoCD are planned and not implemented.
 
 ## Planned architecture
@@ -19,7 +22,7 @@ All three also run application workloads. Start with 2 vCPUs and 4 GiB RAM
 per VM, allocating 12 GiB RAM across the cluster; adjust sizing based on
 measured workload usage.
 
-Use disposable Proxmox VMs for rehearsal, with the same Pulumi and Ansible
+Use disposable Proxmox VMs for dev, with the same Pulumi and Ansible
 definitions as production and environment-specific configuration.
 
 | Layer | Ownership |

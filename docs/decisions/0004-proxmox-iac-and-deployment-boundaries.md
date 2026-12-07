@@ -21,7 +21,8 @@ laptop.
 
 - Use Pulumi with Python for new Proxmox VM lifecycle and cloud-init, with
   Pulumi Cloud (free tier) holding state. Run Pulumi from the owner's laptop.
-- Provision VMs by cloning a cloud-init-enabled image. cloud-init sets only
+- Provision VMs from a cloud-init-enabled image, imported directly into each
+  VM disk (updated during Task 3; no manual template). cloud-init sets only
   initial access and network identity; see
   [cloud-init](../architecture/index.md#cloud-init).
 - Use Ansible, run from the laptop, for guest configuration, k3s installation,
@@ -36,7 +37,7 @@ laptop.
   The existing Ansible preflight requires Ubuntu 24.04 and must be generalised
   when Alpine is implemented.
 - The owner creates a Tailscale VM as part of this work.
-- Use disposable Proxmox VMs for rehearsal. Keep rehearsal and production on
+- Use disposable Proxmox VMs for dev. Keep dev and production on
   shared definitions, with differences in
   Pulumi configuration, inventories, and values overlays.
 - Existing VMs, the Proxmox host, and TrueNAS are not managed.
