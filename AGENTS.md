@@ -105,6 +105,15 @@ are not encrypted and must not be committed as a substitute for Sealed Secrets.
 
 ## Documentation
 
+Do not commit workflow-generated specs, implementation plans, or task-by-task
+execution checklists. Keep these in the Copilot session's artifact storage,
+outside the repository. This rule overrides skill instructions to write or
+commit artifacts under `docs/superpowers/specs/` or `docs/superpowers/plans/`.
+Before committing, inspect the staged file list and exclude these artifacts.
+Commit a standalone spec only when the user explicitly requests it as a
+maintained project deliverable. Keep the active roadmap, durable architecture
+decisions, current behavior documentation, and runbooks in the repository.
+
 Use MkDocs for the documentation site. Keep the root README short and put
 durable documentation in these locations:
 
@@ -114,7 +123,6 @@ durable documentation in these locations:
 - `docs/runbooks/`: operational procedures.
 - `docs/reference/`: configuration and repository conventions.
 - `docs/decisions/`: numbered architecture decision records.
-- `docs/superpowers/specs/`: historical design intent, not current runbooks.
 
 Update affected documentation in the same PR as behavior or configuration.
 Describe implemented behavior as current and label planned work explicitly.
