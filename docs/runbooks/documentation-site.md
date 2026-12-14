@@ -47,6 +47,7 @@ jobs and the final gate consume.
 | Build documentation | Changes matching the documentation filter |
 | Lint GitHub Actions | Changes to workflow YAML files or `.github/actionlint.yml` / `.github/actionlint.yaml` |
 | Lint YAML | Changes to any `.yml` / `.yaml` file, `.yamllint`, or `requirements-ci.txt` |
+| Test Pulumi program | Changes to `pulumi/**` or `.github/workflows/ci.yml`; runs `pytest` with no Pulumi Cloud or Proxmox credentials |
 | Required checks pass | Always after its dependencies, including failures and skips |
 
 The title filter applies to any changed file, including dotfiles. Its
