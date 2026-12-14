@@ -53,27 +53,17 @@ class PreflightTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     @unittest.skipIf(os.name == "nt", "Ansible control-node runtime tests require Linux")
-    def test_ubuntu_2404_remains_supported(self):
+    def test_unsupported_distribution_is_rejected_clearly(self):
         result = self.run_preflight("Ubuntu", "24.04")
 
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-
-    @unittest.skipIf(os.name == "nt", "Ansible control-node runtime tests require Linux")
-    def test_unsupported_distribution_is_rejected_clearly(self):
-        result = self.run_preflight("Debian", "12")
-
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn(
-            "Preflight requires Alpine or Ubuntu 24.04.",
-            result.stdout + result.stderr,
-        )
+        self.assertIn("Preflight requires Alpine.", result.stdout + result.stderr)
 
-    def test_preflight_declares_alpine_and_ubuntu_support(self):
+    def test_preflight_requires_only_alpine(self):
         playbook = PREFLIGHT_PLAYBOOK.read_text(encoding="utf-8")
 
         self.assertIn('ansible_distribution == "Alpine"', playbook)
-        self.assertIn('ansible_distribution == "Ubuntu"', playbook)
-        self.assertIn('ansible_distribution_version is match("^24\\\\.04")', playbook)
+        self.assertNotIn("Ubuntu", playbook)
 
     def test_dev_inventory_example_uses_k3s_nodes_without_credentials(self):
         inventory = INVENTORY_EXAMPLE.read_text(encoding="utf-8")

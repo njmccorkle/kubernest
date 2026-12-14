@@ -27,7 +27,7 @@ ansible-playbook -i <approved-inventory> ansible/playbooks/preflight.yml
 Preflight expects `k3s_nodes` and checks:
 
 - Ansible connectivity.
-- Alpine or Ubuntu 24.04.
+- Alpine.
 - At least 2 vCPUs.
 - At least 2900 MiB guest-visible memory.
 - At least 40 GiB of root filesystem capacity.

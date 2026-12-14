@@ -20,7 +20,7 @@ The repository does not configure a default inventory.
 `ansible/playbooks/preflight.yml` does not change hosts. For every node in
 `k3s_nodes` it gathers facts, pings the node, and asserts:
 
-- Alpine or Ubuntu 24.04.
+- Alpine.
 - At least `k3s_min_vcpus` vCPUs.
 - At least `k3s_min_memory_mb` MiB of guest-visible memory. Allow for memory
   reserved by the OS and firmware when sizing VMs.
