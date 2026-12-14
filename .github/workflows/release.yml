@@ -12,7 +12,7 @@ concurrency:
 jobs:
   tag:
     name: Create version tag
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     permissions:
       contents: write
     steps:
