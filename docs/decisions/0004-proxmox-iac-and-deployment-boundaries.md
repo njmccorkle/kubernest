@@ -36,7 +36,8 @@ laptop.
   image a single Pulumi/Ansible variable so Ubuntu remains a cheap fallback.
   The existing Ansible preflight requires Ubuntu 24.04 and must be generalised
   when Alpine is implemented.
-- The owner creates a Tailscale VM as part of this work.
+- Defer Tailscale until a documented remote-access need is approved as a
+  separate task.
 - Use disposable Proxmox VMs for dev. Keep dev and production on
   shared definitions, with differences in
   Pulumi configuration, inventories, and values overlays.

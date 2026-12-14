@@ -31,7 +31,6 @@ definitions as production and environment-specific configuration.
 | Guest configuration | Ansible; cloud-init supplies initial access only |
 | Cluster bootstrap | Ansible installs k3s on Alpine and the initial ArgoCD |
 | In-cluster reconciliation | ArgoCD after the bootstrap handoff; manual sync initially |
-| Tailscale | Owner-created VM |
 
 ```mermaid
 flowchart LR
