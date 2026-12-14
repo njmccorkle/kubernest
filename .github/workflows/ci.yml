@@ -30,6 +30,7 @@ jobs:
       documentation: ${{ steps.filter.outputs.documentation }}
       actionlint: ${{ steps.filter.outputs.actionlint }}
       yamllint: ${{ steps.filter.outputs.yamllint }}
+      ansible-tests: ${{ steps.filter.outputs.ansible-tests }}
       pulumi-tests: ${{ steps.filter.outputs.pulumi-tests }}
     steps:
       - name: Check out repository for push comparison
@@ -61,6 +62,10 @@ jobs:
               - '**/*.yaml'
               - '.yamllint'
               - 'requirements-ci.txt'
+            ansible-tests:
+              - 'ansible/**'
+              - 'requirements-ci.txt'
+              - '.github/workflows/ci.yml'
             pulumi-tests:
               - 'pulumi/**'
               - '.github/workflows/ci.yml'
@@ -148,6 +153,32 @@ jobs:
       - name: Lint YAML files
         run: python -m yamllint --strict .
 
+  ansible-tests:
+    name: Test Ansible preflight
+    needs: changes
+    if: needs.changes.outputs.ansible-tests == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+
+      - name: Install CI dependencies
+        run: python -m pip install -r requirements-ci.txt
+
+      - name: Run Ansible preflight tests
+        run: python -m unittest discover -s ansible/tests -v
+
   pulumi-tests:
     name: Test Pulumi program
     needs: changes
@@ -183,6 +214,7 @@ jobs:
       - documentation
       - actionlint
       - yamllint
+      - ansible-tests
       - pulumi-tests
     if: always()
     runs-on: ubuntu-latest
@@ -194,7 +226,7 @@ jobs:
           node <<'NODE'
           const needs = JSON.parse(process.env.NEEDS);
           const expected = { changes: 'success' };
-          for (const job of ['validate-title', 'documentation', 'actionlint', 'yamllint', 'pulumi-tests']) {
+          for (const job of ['validate-title', 'documentation', 'actionlint', 'yamllint', 'ansible-tests', 'pulumi-tests']) {
             const applicable = needs.changes.outputs[job];
             if (!['true', 'false'].includes(applicable)) {
               throw new Error(`Change detection did not return valid applicability for ${job}`);

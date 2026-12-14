@@ -1,0 +1,10 @@
+---
+all:
+  children:
+    k3s_nodes:
+      hosts:
+        kubernest-dev:
+          ansible_host: "<approved-dev-address>"
+          ansible_user: alpine
+      vars:
+        ansible_python_interpreter: /sbin/python3

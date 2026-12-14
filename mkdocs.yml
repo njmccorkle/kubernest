@@ -28,6 +28,7 @@ nav:
   - Runbooks:
       - Documentation site: runbooks/documentation-site.md
       - Pulumi VM provisioning: runbooks/pulumi-vm-provisioning.md
+      - Alpine guest readiness: runbooks/alpine-guest-readiness.md
   - Reference:
       - Documentation conventions: reference/documentation.md
       - Node requirements: reference/node-requirements.md

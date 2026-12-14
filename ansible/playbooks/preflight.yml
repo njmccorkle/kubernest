@@ -7,12 +7,11 @@
     - name: Confirm Ansible can reach each node
       ansible.builtin.ping:
 
-    - name: Confirm supported Ubuntu release
+    - name: Confirm supported guest operating system
       ansible.builtin.assert:
         that:
-          - ansible_distribution == "Ubuntu"
-          - ansible_distribution_version is match("^24\\.04")
-        fail_msg: "Preflight requires Ubuntu 24.04."
+          - ansible_distribution == "Alpine"
+        fail_msg: "Preflight requires Alpine."
 
     - name: Confirm minimum CPU count
       ansible.builtin.assert:
